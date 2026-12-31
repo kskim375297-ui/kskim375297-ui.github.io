@@ -769,7 +769,7 @@
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (raw) saveData = { ...saveData, ...JSON.parse(raw) };
-      if (saveData.tester) for (const id of ['x_crown', 'x_wing', 'x_medal', 'x_trail', 'x_shot']) if (!saveData.owned.includes(id)) saveData.owned.push(id);
+      if (saveData.tester) if (!saveData.owned.includes('x_crown')) saveData.owned.push('x_crown');
     } catch (e) { /* 무시 */ }
 
     function persistSave() {
@@ -1200,8 +1200,8 @@
       { id: 'h_wizard', name: '마법사 모자', cost: 1500 },
       { id: 'h_unicorn', name: '유니콘', cost: 2000 },
       { id: 'h_space', name: '우주 헬멧', cost: 2500 },
-      { id: 'star', name: '별 머리띠', cost: 1, gift: '테스터 선물' },
-      { id: 'x_crown', name: '황금 발바닥 왕관', cost: 1, gift: '테스터 한정' },
+      { id: 'star', name: '별 머리띠', cost: 450 },
+      { id: 'x_crown', name: '꼬마 왕관', cost: 1, gift: '테스터 한정' },
       { id: 'ribbon', name: '단짝 리본', cost: 1, gift: '친구 3명 추천 선물' }
     ];
     const BANDANAS = [
@@ -1217,7 +1217,7 @@
       { id: 'n_lei', name: '꽃목걸이', cost: 800, look: 'lei' },
       { id: 'n_rainbow', name: '무지개 목도리', cost: 1500, look: 'long', colors: ['#FF7B87', '#FFB05C', '#FFE066', '#8FE39A', '#7DC4FF', '#BFA2F7'] },
       { id: 'friend', name: '우정', cost: 1, gift: '추천 코드 선물', color: '#FFD34D' },
-      { id: 'x_medal', name: '1기 테스터 메달', cost: 1, gift: '테스터 한정', look: 'medal' }
+      { id: 'x_medal', name: '별 메달', cost: 300, look: 'medal' }
     ];
     const SKILLS = [
       { id: 'power', name: '생선 슈터 강화', desc: lv => `공격력 +${lv * 4}%`, max: 10, cost: lv => 60 * (lv + 1) },
@@ -1240,14 +1240,14 @@
       { id: 'none', name: '없음', cost: 0 }, { id: 'b_cape', name: '빨간 망토', cost: 300 }, { id: 'b_turtle', name: '거북이 등딱지', cost: 500 },
       { id: 'b_balloon', name: '풍선 네 개', cost: 700 }, { id: 'b_star', name: '별밤 망토', cost: 900 }, { id: 'b_butterfly', name: '나비 날개', cost: 1200 },
       { id: 'b_angel', name: '천사 날개', cost: 1600 }, { id: 'b_dragon', name: '아기용 날개', cost: 2000 }, { id: 'b_rocket', name: '로켓 배낭', cost: 2500 }, { id: 'b_phoenix', name: '불새 날개', cost: 3500 },
-      { id: 'x_wing', name: '별빛 날개', cost: 1, gift: '테스터 한정' }
+      { id: 'x_wing', name: '꼬마 날개', cost: 800 }
     ];
     const TRAILS = [
       { id: 'none', name: '없음', cost: 0 }, { id: 't_petal', name: '꽃잎', cost: 200 }, { id: 't_heart', name: '하트', cost: 300 }, { id: 't_bubble', name: '비눗방울', cost: 400 },
-      { id: 't_star', name: '별가루', cost: 600 }, { id: 't_snow', name: '눈송이', cost: 600 }, { id: 't_note', name: '음표', cost: 800 }, { id: 't_fire', name: '불꽃', cost: 1500 }, { id: 't_rainbow', name: '무지개 길', cost: 2500 }, { id: 'x_trail', name: '황금 발자국', cost: 1, gift: '테스터 한정' }
+      { id: 't_star', name: '별가루', cost: 600 }, { id: 't_snow', name: '눈송이', cost: 600 }, { id: 't_note', name: '음표', cost: 800 }, { id: 't_fire', name: '불꽃', cost: 1500 }, { id: 't_rainbow', name: '무지개 길', cost: 2500 }, { id: 'x_trail', name: '발자국', cost: 300 }
     ];
     const SHOTS = [
-      { id: 'none', name: '별', cost: 0 }, { id: 's_heart', name: '하트', cost: 250 }, { id: 's_flower', name: '꽃', cost: 400 }, { id: 's_note', name: '음표', cost: 600 }, { id: 's_candy', name: '사탕', cost: 900 }, { id: 's_snow', name: '눈송이', cost: 900 }, { id: 'x_shot', name: '황금 발바닥', cost: 1, gift: '테스터 한정' }
+      { id: 'none', name: '별', cost: 0 }, { id: 's_heart', name: '하트', cost: 250 }, { id: 's_flower', name: '꽃', cost: 400 }, { id: 's_note', name: '음표', cost: 600 }, { id: 's_candy', name: '사탕', cost: 900 }, { id: 's_snow', name: '눈송이', cost: 900 }, { id: 'x_shot', name: '발바닥', cost: 400 }
     ];
     const SLOTS = { hat: HATS, face: FACES, back: BACKS, bandana: BANDANAS, trail: TRAILS, shot: SHOTS };
     let tryOn = {}; // 사기 전에 입어 보기 (저장 안 됨)
@@ -1479,13 +1479,10 @@
         poly(c, '#7A5BC7', [[-13, -24], [-5, -40, 1, -52], [8 + sw, -52, 11 + sw, -46], [7, -44, 6, -40], [10, -32, 13, -24], [0, -20, -13, -24]]);
         oval(c, '#7A5BC7', 0, -23.5, 24, 5.2); c.strokeStyle = '#FFC857'; c.lineWidth = 3; c.beginPath(); c.moveTo(-12, -27); c.quadraticCurveTo(0, -23, 12, -27); c.stroke();
         c.fillStyle = '#FFE17A'; drawStarPath(c, -1, -33, 5, 3.6, 1.6); c.fill(); drawStarPath(c, 3, -42, 5, 2.6, 1.1); c.fill(); dot(c, '#FFE17A', -6, -29.5, 1.1);
-      } else if (h === 'x_crown') {
-        const glow = 0.5 + 0.5 * Math.sin(t * 4); c.fillStyle = `rgba(255,225,110,${0.22 + glow * 0.16})`; c.beginPath(); c.arc(0, -35, 25, 0, 7); c.fill();
-        poly(c, '#FFC928', [[-17, -23], [-19, -37, -21, -45], [-13, -40, -9, -36], [-4, -43, 0, -53], [4, -43, 9, -36], [13, -40, 21, -45], [19, -37, 17, -23], [0, -18, -17, -23]]);
-        c.strokeStyle = '#FFF3B8'; c.lineWidth = 2; c.beginPath(); c.moveTo(-14, -26); c.quadraticCurveTo(0, -21.5, 14, -26); c.stroke();
-        dot(c, '#FF6B8B', -21, -46, 3, 1); dot(c, '#7DC4FF', 0, -54, 3.4, 1); dot(c, '#FF6B8B', 21, -46, 3, 1);
-        drawCatPaw(c, 0, -33, 7.4, '#FF8FA3');
-        for (let i = 0; i < 3; i++) { const u = (t * 0.7 + i / 3) % 1, a = i * 2.3; c.fillStyle = `rgba(255,255,255,${Math.sin(u * 3.14)})`; drawStarPath(c, Math.cos(a) * 21, -38 + Math.sin(a) * 13, 4, 4.4, 1.3); c.fill(); }
+      } else if (h === 'x_crown') { // 살짝 기울어진 작은 왕관
+        c.save(); c.translate(6, -25); c.rotate(0.2);
+        poly(c, '#FFD75E', [[-9, 3], [-10, -4, -11, -10], [-7, -7, -5, -5], [-2, -9, 0, -14], [2, -9, 5, -5], [7, -7, 11, -10], [10, -4, 9, 3], [0, 6, -9, 3]]);
+        dot(c, '#FF9DB0', 0, -1.5, 2.1); c.restore();
       } else if (h === 'h_unicorn') {
         RAINBOW.forEach((q, i) => { const a = -2.75 + i * 0.44, x = Math.cos(a) * 18, y = -13 + Math.sin(a) * 15; oval(c, q, x, y - 2, 5.2, 6.6 + Math.sin(t * 5 + i), a + 1.57, 1); });
         poly(c, '#FFF1C9', [[-5, -25], [0, -48], [5, -25], [0, -22, -5, -25]]); c.strokeStyle = '#FFB05C'; c.lineWidth = 1.6; c.beginPath(); for (let i = 0; i < 3; i++) { c.moveTo(-3.6 + i, -29 - i * 5.5); c.lineTo(3.4 - i, -31.5 - i * 5.5); } c.stroke();
@@ -1530,11 +1527,7 @@
       else if (b === 'b_balloon') {
         [[-34, -34, '#FF7B87'], [34, -36, '#7DC4FF'], [-44, -12, '#FFE066'], [44, -14, '#8FE39A']].forEach(([x, y, q], i) => { const X = x + Math.sin(t * 2 + i) * 2.5, Y = y + Math.cos(t * 2.4 + i) * 2; c.lineWidth = 1.4; c.beginPath(); c.moveTo(X, Y + 12); c.quadraticCurveTo(X * 0.6, Y + 26, x > 0 ? 8 : -8, 10); c.stroke(); c.lineWidth = 2; oval(c, q, X, Y, 9.5, 11.5); oval(c, 'rgba(255,255,255,.7)', X - 3.4, Y - 4, 2, 3.2, 0.5, 0); });
       } else if (b === 'b_butterfly') two(() => { c.translate(10, 4); c.scale(0.78 + f * 0.22, 1); oval(c, '#FF9DC4', 22, -14, 19, 14, -0.6); oval(c, '#C9A6FF', 17, 12, 13, 10, 0.5); dot(c, '#FFF1C9', 26, -17, 5); dot(c, '#FFF1C9', 19, 13, 3.4); dot(c, '#FF6B8B', 26, -17, 2); });
-      else if (b === 'x_wing') { // 별빛 날개
-        c.save(); c.globalAlpha *= 0.5 + 0.12 * Math.sin(t * 3); c.fillStyle = '#FFE58A'; c.beginPath(); c.ellipse(0, -6, 52, 34, 0, 0, 7); c.fill(); c.restore();
-        two(d => { c.translate(9, 5); c.rotate(-0.1 - f * 0.17); wing(1.24, '#FFC928', 1); wing(0.92, '#FFE58A', 0); wing(0.6, '#FFFBE6', 0); [[34, -28, 4.6], [30, -12, 3.6], [22, -20, 3], [21, 2, 3]].forEach(([x, y, q], i) => { c.fillStyle = i % 2 ? '#FFFFFF' : '#FF9DB0'; drawStarPath(c, x, y, 5, q * (0.85 + 0.25 * Math.sin(t * 5 + i + d)), q * 0.45); c.fill(); }); });
-        for (let i = 0; i < 4; i++) { const u = (t * 0.6 + i / 4) % 1, x = (i % 2 ? 1 : -1) * (28 + i * 6); c.fillStyle = `rgba(255,214,70,${1 - u})`; drawStarPath(c, x, -8 + u * 42, 4, 4, 1.3); c.fill(); }
-      }
+      else if (b === 'x_wing') two(() => { c.translate(10, 5); c.rotate(-0.06 - f * 0.12); wing(0.74, '#FFFBEF', 1); c.strokeStyle = '#F2C65A'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(6, -5); c.quadraticCurveTo(14, -8, 21, -14); c.moveTo(7, -1); c.quadraticCurveTo(14, -2, 20, -5); c.stroke(); });
       else if (b === 'b_angel') two(() => { c.translate(9, 5); c.rotate(-0.08 - f * 0.16); wing(1.12, '#FFFFFF', 1); c.strokeStyle = '#A9CDE8'; c.lineWidth = 2; c.beginPath(); c.moveTo(7, -7); c.quadraticCurveTo(20, -12, 30, -21); c.moveTo(9, -1); c.quadraticCurveTo(20, -4, 30, -10); c.stroke(); });
       else if (b === 'b_dragon') two(() => { c.translate(10, 3); c.rotate(-0.1 - f * 0.18); poly(c, '#7CCB6E', [[0, 0], [10, -26, 38, -30], [36, -18, 42, -8], [32, -9, 31, 4], [22, 0, 18, 12], [10, 6, 0, 8]]); c.strokeStyle = '#4C9A57'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(3, 2); c.lineTo(36, -27); c.moveTo(3, 2); c.lineTo(38, -9); c.moveTo(3, 3); c.lineTo(29, 2); c.stroke(); });
       else if (b === 'b_rocket') two(() => { const k = 12 + Math.abs(Math.sin(t * 23)) * 9; poly(c, '#FF8A4C', [[16, 22], [16, 22 + k * 0.7, 22, 24 + k], [28, 22 + k * 0.7, 28, 22]], 0); poly(c, '#FFE066', [[19, 22], [19, 22 + k * 0.4, 22, 23 + k * 0.6], [25, 22 + k * 0.4, 25, 22]], 0); poly(c, '#E9505B', [[15, -10], [16, -20, 22, -24], [28, -20, 29, -10]]); drawRoundedRectPath(c, 15, -11, 14, 34, 4); c.fillStyle = '#F4F8FF'; c.fill(); c.stroke(); dot(c, '#7DC4FF', 22, -1, 3.8, 1); });
@@ -1556,7 +1549,7 @@
         for (const s of [0, 1]) q.forEach((col, i) => { const a = i * 24 / n, b = (i + 1) * 24 / n, y = u => 4 + s * 7 + u * 0.22 + Math.sin(t * 6 - u * 0.16 + s) * 2.6; poly(c, col, [[-13 - a, y(a)], [-13 - b, y(b)], [-13 - b, y(b) + 7], [-13 - a, y(a) + 7]], 1); });
         band(q[0]); c.save(); c.clip(); q.forEach((col, i) => { c.fillStyle = col; c.fillRect(-18 + i * 36 / n, -4, 36 / n + 0.5, 22); }); c.restore(); band('rgba(0,0,0,0)'); c.stroke();
       } else if (it.look === 'dot') { band(it.color); c.stroke(); for (const p of [[-11, 5], [-5, 9], [2, 7], [8, 9], [12, 4]]) dot(c, '#FFFFFF', p[0], p[1], 1.7); }
-      else if (it.look === 'medal') { band('#4B4FA6', 1.12); c.stroke(); c.save(); c.translate(0, 13); c.rotate(Math.sin(t * 4) * 0.1); poly(c, '#EE6A6A', [[-6, -8], [6, -8], [3, 0], [-3, 0]]); dot(c, '#FFC928', 0, 5, 8.6, 1); c.strokeStyle = '#FFF3B8'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 5, 6.2, 0, 7); c.stroke(); c.fillStyle = '#4A3728'; c.font = "900 10px 'Jua', sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('1', 0, 5.6); c.restore(); }
+      else if (it.look === 'medal') { band('#8FB4E3', 1.05); c.stroke(); c.save(); c.translate(0, 12); c.rotate(Math.sin(t * 4) * 0.1); dot(c, '#FFD75E', 0, 2, 5.6, 1); c.fillStyle = '#FFFBEF'; drawStarPath(c, 0, 2, 5, 3.2, 1.5); c.fill(); c.restore(); }
       else if (it.look === 'bell') { band('#E9505B', 1.1); c.stroke(); c.save(); c.translate(0, 11); c.rotate(Math.sin(t * 8) * 0.2); dot(c, '#FFD34D', 0, 2, 6.8, 1); c.beginPath(); c.moveTo(-6, 2); c.lineTo(6, 2); c.moveTo(0, 5); c.lineTo(0, 8); c.stroke(); c.restore(); }
       else if (it.look === 'bow') { for (const d of [-1, 1]) poly(c, it.color, [[0, 7], [d * 8, -1, d * 17, 0], [d * 19, 8, d * 17, 15], [d * 8, 15, 0, 9]]); dot(c, it.color, 0, 8, 4, 1); for (const d of [-1, 1]) dot(c, '#FFFFFF', d * 11, 8, 1.8); }
       else if (it.look === 'lei') { for (let i = 0; i < 7; i++) { const x = -18 + i * 6, y = 1 + Math.sin(i / 6 * Math.PI) * 9; c.fillStyle = ['#FF9DB0', '#FFE066', '#FFFFFF', '#C9A6FF'][i % 4]; drawStarPath(c, x, y, 5, 6, 3.6); c.fill(); c.stroke(); dot(c, '#FFB05C', x, y, 1.7); } }
@@ -1567,7 +1560,7 @@
     let trailBits = [], trailAt = 0, trailLast = 0, trailNo = 0;
     function paintBit(c, id, r, i) {
       if (id === 't_heart') { heartPath(c, 0, 0, r); c.fillStyle = i % 2 ? '#FF7B9C' : '#FFB3C2'; c.fill(); }
-      else if (id === 'x_trail') { drawCatPaw(c, 0, 0, r * 1.25, i % 2 ? '#FFC928' : '#FFE58A'); }
+      else if (id === 'x_trail') { drawCatPaw(c, 0, 0, r * 0.85, i % 2 ? '#FFE3A0' : '#FFF1CC'); }
       else if (id === 't_star') { c.fillStyle = i % 2 ? '#FFD34D' : '#FFF1A8'; drawStarPath(c, 0, 0, 4, r * 1.35, r * 0.45); c.fill(); }
       else if (id === 't_petal') { oval(c, i % 2 ? '#FFB3CF' : '#FFD6E4', 0, 0, r * 1.1, r * 0.62, 0.5, 0); }
       else if (id === 't_bubble') { c.strokeStyle = '#7CCBE8'; c.lineWidth = 1.6; c.fillStyle = 'rgba(210,242,255,.55)'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.stroke(); dot(c, '#FFFFFF', -r * 0.35, -r * 0.35, r * 0.24); }
@@ -1593,7 +1586,7 @@
       c.fillStyle = color; c.strokeStyle = INK; c.lineWidth = 1.6; c.lineJoin = 'round';
       if (id === 's_heart') { heartPath(c, 0, 0, q * 1.12); c.fill(); c.stroke(); }
       else if (id === 's_flower') { for (const pass of ['stroke', 'fill']) for (let i = 0; i < 5; i++) { const a = i * 1.257 - 1.57; c.beginPath(); c.arc(Math.cos(a) * q * 0.72, Math.sin(a) * q * 0.72, q * 0.52, 0, 7); c[pass](); } dot(c, '#FFFDF8', 0, 0, q * 0.42); }
-      else if (id === 'x_shot') { drawCatPaw(c, 0, 0, q * 1.2, '#FFC928'); }
+      else if (id === 'x_shot') { drawCatPaw(c, 0, 0, q * 1.1, '#FFDF94'); }
       else if (id === 's_snow') { c.beginPath(); for (let k = 0; k < 6; k++) { const a = k * 1.047; c.moveTo(0, 0); c.lineTo(Math.cos(a) * q * 1.25, Math.sin(a) * q * 1.25); } c.lineCap = 'round'; c.lineWidth = q * 0.72; c.stroke(); c.strokeStyle = color; c.lineWidth = q * 0.36; c.stroke(); }
       else if (id === 's_candy') { for (const d of [-1, 1]) poly(c, '#FFFDF8', [[d * q * 0.7, 0], [d * q * 1.45, -q * 0.65], [d * q * 1.45, q * 0.65]]); dot(c, color, 0, 0, q * 0.88, 1); c.strokeStyle = '#FFFDF8'; c.lineWidth = q * 0.26; c.beginPath(); c.arc(0, 0, q * 0.42, 0.4, 3.4); c.stroke(); }
       else if (id === 's_note') { oval(c, color, -q * 0.35, q * 0.62, q * 0.72, q * 0.55, -0.3); c.lineWidth = 2.2; c.beginPath(); c.moveTo(q * 0.3, q * 0.5); c.lineTo(q * 0.3, -q * 1.2); c.lineTo(q * 1.1, -q * 0.6); c.stroke(); }
@@ -1643,7 +1636,6 @@
       return saveData.myCode;
     }
     const thanksCode = (ref, me) => me.slice(0, 4) + codeChars('T' + ref + me.slice(0, 4), 4);
-    const TESTER_SET = { hat: 'x_crown', back: 'x_wing', bandana: 'x_medal', trail: 'x_trail', shot: 'x_shot' };
     const own = id => { if (!saveData.owned.includes(id)) saveData.owned.push(id); };
 
     // 결과: [성공 여부, 안내 문구]
@@ -1653,11 +1645,10 @@
       if (TESTER_HASHES.includes(codeHash('tester' + c))) {
         if (saveData.tester) return [false, '테스터 선물은 이미 받았어요'];
         saveData.tester = true;
-        own('star');
-        Object.values(TESTER_SET).forEach(own);
-        Object.assign(saveData, TESTER_SET);
+        own('x_crown');
+        saveData.hat = 'x_crown';
         earnSnacks(TESTER_SNACKS);
-        return [true, `테스터님, 고마워요! 간식 ${TESTER_SNACKS}개와 테스터 한정 황금 세트 5종을 받았어요. 바로 입혀 드렸어요!`];
+        return [true, `테스터님, 고마워요! 간식 ${TESTER_SNACKS}개와 테스터 한정 꼬마 왕관을 받았어요`];
       }
       if (c.length === 6 && codeChars('R' + c.slice(0, 5), 1) === c[5]) {
         if (c === myCode()) return [false, '내 추천 코드는 내가 쓸 수 없어요'];
